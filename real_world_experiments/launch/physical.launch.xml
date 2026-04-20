@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<launch>
+
+    <arg name="ego_vessel_name" default="voyager" description="Name of the ego vessel" />
+    <arg name="other_vessel_name" default="drillship" description="Name of the other vessel" />
+    <arg name="t_h" default="10.0" description="Time horizon for pacstl node" />
+
+    <arg name="configuration" default="VD" description="Configuration type for the experiment (VD or DD)" />
+    <arg name="detection_method" default="STL" description="Method for collision detection (pacstl, stl, tcpa)" />
+    <arg name="use_conjunction" default="true" description="Whether to use conjunction analysis for detection" />
+
+    <!-- <node pkg="cybership_controller" exec="los_guidance_server_force_ctrl.py" name="los_guidance_server" namespace="$(var ego_vessel_name)">
+        <param name="desired_speed" value="0.7" />
+        <param name="max_force_xy" value="2.0" />
+    </node> -->
+
+    <node pkg="pacstl_vessel_experiments" exec="run_monitoring.py" name="pacstl_node" output="screen">
+        <param name="ego_vessel_name" value="$(var ego_vessel_name)" />
+        <param name="other_vessel_name" value="$(var other_vessel_name)" />
+        <param name="configuration" value="$(var configuration)" />
+        <param name="detection_method" value="$(var detection_method)" />
+        <param name="t_h" value="$(var t_h)" />
+        <!-- <param name="use_conjunction" value="$(var use_conjunction)" type="bool" /> -->
+    </node>
+
+</launch>

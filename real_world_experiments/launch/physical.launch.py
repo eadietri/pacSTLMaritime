@@ -43,7 +43,7 @@ def generate_launch_description():
 
     pacstl_node = Node(
         package='pacstl_vessel_experiments',
-        executable='pacstl_class.py',
+        executable='run_monitoring.py',
         name='pacstl_node',
         output='screen',
         parameters=[{
