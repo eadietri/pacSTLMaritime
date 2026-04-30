@@ -33,9 +33,9 @@ Therefore,
 
 $$
 \mathbf{C} = \mathbf{C}_{\mathrm{RB}}(\nu) + \mathbf{C}_{\mathrm{A}}(\nu)
-$$.
+$$
 
-Further, the added mass and effective mass are defined as:
+and the added mass and effective mass are defined as:
 
 $$
 \mathbf{M}_{RB} = \text{diag}(m,\ m,\ m,\ I_x,\ I_y,\ I_z)
