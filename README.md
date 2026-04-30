@@ -17,7 +17,7 @@ $$
 \mathbf{I}\omega = [I_x p,\ I_y q,\ I_z r]
 $$
 
-where $\mathbf{I}$ and the moments of inertia $I_x, I_y, I_z$ are defined in [gezer2025digital].
+where $\mathbf{I}$ and the moments of inertia $I_x, I_y, I_z$ are defined in [1].
 
 For added mass terms, this is partitioned into linear and rotational components:
 
@@ -29,7 +29,10 @@ $$
 \end{bmatrix}
 $$
 
-Therefore, $\mathbf{C} = \mathbf{C}_{\mathrm{RB}}(\nu) + \mathbf{C}_{\mathrm{A}}(\nu)$.
+Therefore, 
+$$
+\mathbf{C} = \mathbf{C}_{\mathrm{RB}}(\nu) + \mathbf{C}_{\mathrm{A}}(\nu)
+$$.
 
 Further, the added mass and effective mass are defined as:
 
@@ -79,3 +82,7 @@ $$
 $$
 \mathbf{D} = \mathrm{diag}(6.0,\ 6.0,\ 6.0,\ 0.0482,\ 0.5032,\ 0.545)
 $$
+
+# References
+
+[1] E. C. Gezer, M. K. I. Moreau, A. S. Høgden, D. T. Nguyen, R. Skjetne, and A. Sørensen, “Digital-physical testbed for ship autonomy studies in the Marine Cybernetics Laboratory basin,” arXiv:2505.06787, 2025.
