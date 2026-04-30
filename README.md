@@ -29,7 +29,7 @@ $$
 \end{bmatrix}
 $$
 
-Therefore, $\mathbf{C}$ $= \mathbf{C}_{\mathrm{RB}}(\nu) + \mathbf{C}_{\mathrm{A}}(\nu)$.
+Therefore, $\mathbf{C} =$ $\mathbf{C}_{\mathrm{RB}}(\nu)$ $+ \mathbf{C}_{\mathrm{A}}(\nu)$.
 
 Further, the added mass and effective mass are defined as:
 
