@@ -228,9 +228,12 @@ class RobustnessControl(Node):
             f"\n################################################################"
         )
 
-    def get_reachable_set(file_name: str) -> str:
+    def get_reachable_set(file_name: str, use_waves: bool) -> str:
 
-        p = resources.files('ellipsoids') / file_name
+        if use_waves:
+            p = resources.files('reachable_sets') / 'large_vessel_reachable_sets' / 'waves' / file_name
+        else:
+            p = resources.files('reachable_sets') / 'large_vessel_reachable_sets' / 'no_waves' / file_name
 
         with open(p, 'rb') as f:
             data = pickle.load(f)
