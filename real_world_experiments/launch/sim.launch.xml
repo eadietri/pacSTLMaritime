@@ -1,10 +1,10 @@
 <launch>
     <!-- Arguments -->
     <arg name="use_gui" default="true" description="Launch visualization for both vessels" />
-    <arg name="detection_method" default="STL" description="Method for collision detection (estl, stl, shipdomain)" />
+    <arg name="detection_method" default="STL" description="Method for collision detection (pacstl, stl, shipdomain)" />
     <arg name="use_conjunction" default="true" description="Whether to use conjunction analysis for detection" />
     <!-- Defaults to YAML next to this launch file; override with absolute path if needed -->
-    <arg name="config" default="$(find-pkg-share estl_vessel_experiments)/param/config.yml" description="Parameters YAML for simulator nodes" />
+    <arg name="config" default="$(find-pkg-share pacstl_vessel_experiments)/param/config.yml" description="Parameters YAML for simulator nodes" />
 
     <!-- Optional visualization (shown when use_gui=true) -->
     <include file="$(find-pkg-share cybership_viz)/launch/multi.launch.py" if="$(var use_gui)" />

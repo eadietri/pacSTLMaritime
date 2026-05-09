@@ -1,0 +1,13 @@
+[project]
+name = "pacSTL_maritime"
+version = "0.1.0"
+description = "A short description of my package"
+requires-python = ">=3.8"
+dependencies = [] # Add your package dependencies here, e.g., "requests"
+
+[build-system]
+requires = ["setuptools>=61.0"] # Or another build backend like "flit" or "hatchling"
+build-backend = "setuptools.build_meta" # Or the appropriate backend for your chosen tool
+
+[tool.setuptools]
+packages = ["pacSTL", "real_world_experiments", "sim_experiments"]
