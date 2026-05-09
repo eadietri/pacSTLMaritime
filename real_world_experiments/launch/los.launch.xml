@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<launch>
+
+    <arg name="ego_vessel_name" default="voyager" description="Name of the ego vessel" />
+
+    <node pkg="cybership_controller" exec="los_guidance_server_force_ctrl.py" name="los_guidance_server" namespace="$(var ego_vessel_name)">
+        <param name="desired_speed" value="1.2"/>
+        <param name="lookahead" value="1.4"/>
+
+        <param name="heading_gain" value="1.0"/>
+        <param name="heading_rate_gain" value="0.7"/>
+
+        <param name="surge_p_gain" value="2.0"/>
+        <param name="surge_d_gain" value="1.0"/>
+
+        <param name="max_force_xy" value="2.0"/>
+        <param name="max_torque_z" value="1.0"/>
+    </node>
+
+
+
+</launch>

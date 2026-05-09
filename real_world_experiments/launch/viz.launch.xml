@@ -1,0 +1,3 @@
+<launch>
+    <include file="$(find-pkg-share cybership_viz)/launch/multi.launch.py"/>
+</launch>
