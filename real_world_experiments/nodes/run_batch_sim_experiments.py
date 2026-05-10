@@ -456,7 +456,7 @@ class BatchOrchestrator(Node):
                 + shlex.quote(self._cfg.package_name)
                 + " "
                 + shlex.quote(launch_file)
-                + " use_gui:=false 2>&1 | tee "
+                + " use_gui:=true 2>&1 | tee "
                 + shlex.quote(log_path)
             )
             cmd = ["bash", "-lc", cmd_str]
@@ -466,7 +466,7 @@ class BatchOrchestrator(Node):
         except Exception as e:
             self.get_logger().warn(f"Failed to start launch with tee logging: {e}")
             # Fallback to simple launch without tee
-            cmd = ["ros2", "launch", self._cfg.package_name, launch_file, "use_gui:=false"]
+            cmd = ["ros2", "launch", self._cfg.package_name, launch_file, "use_gui:=true"]
             proc = _start_process(cmd, logger=self, name="launch", tail_output=True, tail_lines=200)
             self._current_proc = proc
             return proc
