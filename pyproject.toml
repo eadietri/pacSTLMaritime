@@ -10,4 +10,4 @@ requires = ["setuptools>=61.0"] # Or another build backend like "flit" or "hatch
 build-backend = "setuptools.build_meta" # Or the appropriate backend for your chosen tool
 
 [tool.setuptools]
-packages = ["pacSTL", "real_world_experiments", "sim_experiments"]
+packages = ["pacSTL", "reachable_sets", "real_world_experiments", "sim_experiments"]
