@@ -4,7 +4,7 @@ from scipy.optimize import NonlinearConstraint
 from pacSTL.predicates import InFrontLeftHalfspace, InFrontRightHalfspace, InOrientationFrontLeft, \
     InOrientationFrontRight, InRightLeftHalfspace, InRightRightHalfspace, InOrientationRightLeft, \
     InOrientationRightRight, D_DOT_MAX, S_DOT_MAX
-from pacSTL_utils import PACSignalTemporalLogic, SignalTemporalLogic
+from pacSTL.pacSTL_utils import PACSignalTemporalLogic, SignalTemporalLogic
 from pacSTL.trigonometry_utils import ellipsoid_extreme_point
 
 class Robustness:
