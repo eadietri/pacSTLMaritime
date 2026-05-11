@@ -288,7 +288,7 @@ class RobustnessControl(Node):
 
                 self.ellipsoids_Ab_dicts.append(
                     RobustnessControl.get_reachable_set(
-                        f"reachable_sets_{wave_string}u{str(i+1)}.pkl", True
+                        f"reachable_sets_{wave_string}u{str(i+1)}.pkl", self.use_waves
                     )
                 )
         else:
@@ -296,7 +296,7 @@ class RobustnessControl(Node):
             for i in range(4):
                 self.ellipsoids_Ab_dicts.append(
                     RobustnessControl.get_reachable_set(
-                        f"voyager_reachable_set_u{str(i+1)}.pkl", False
+                        f"voyager_reachable_set_u{str(i+1)}.pkl", self.use_waves
                     )
                 )
 
