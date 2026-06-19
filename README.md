@@ -94,7 +94,7 @@ $$[\mathtt{orienation\textunderscore halfplane}]([\underline{\psi}^O, \overline{
 **Output:** $[\underline{h}, \overline{h}]$
 
 $$
-\begin{aligned}
+\begin{flalign}
 &1: \gamma_{\mathrm{rel}} \gets \mathrm{normalize\\_radian\\_pi}(\psi^E + \gamma^\psi) \\
 &2: \text{for } \psi \in [\underline{\psi}^O , \overline{\psi}^O]: \\
 &3: \quad \Delta \gets \mathrm{normalize\\_radian\\_pi}(\psi - \gamma_{\mathrm{rel}}) \\
@@ -107,7 +107,7 @@ $$
 &10: \qquad \underline{h}_\mathrm{temp} \gets sgn, v, clip \\
 &11: \quad \text{else}\\
 &12: \qquad \overline{h}_\mathrm{temp} \gets sgn, v, clip \\
-\end{aligned}
+\end{flalign}
 $$
 
 
