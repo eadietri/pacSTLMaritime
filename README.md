@@ -93,11 +93,11 @@ $$[\mathtt{orienation\textunderscore halfplane}]([\underline{\psi}^O, \overline{
 
 **Output:** $[\underline{h}, \overline{h}]$
 
-$$\gamma_{\mathrm{rel}} \gets \mathrm{normalize\\_radian\\_pi}(\psi^E + \gamma^\psi)$$
+**1:** $\gamma_{\mathrm{rel}} \gets \mathrm{normalize\\_radian\\_pi}(\psi^E + \gamma^\psi)$
 
-For $\psi \in [\underline{\psi}^O , \overline{\psi}^O]$:
+**2:** For $\psi \in [\underline{\psi}^O , \overline{\psi}^O]$:
 
-$$\Delta \gets \mathrm{normalize\_radian\_pi}(\psi - \gamma_{\mathrm{rel}})$$
+**3:** $\Delta \gets \mathrm{normalize\\_radian\\_pi}(\psi - \gamma_{\mathrm{rel}})$
 
 $$sgn \gets \begin{cases} -\sigma & \text{if } \Delta < 0 \\ +\sigma & \text{otherwise} \end{cases}$$
 
