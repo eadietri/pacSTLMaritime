@@ -84,6 +84,48 @@ $$
 \mathbf{D} = \mathrm{diag}(6.0,\ 6.0,\ 6.0,\ 0.0482,\ 0.5032,\ 0.545)
 $$
 
+# Algorithm for Bounds on $h_{\texttt{orientation\_halfplane}}$
+
+**Input:** $[\underline{\psi}^O , \overline{\psi}^O]$, $\psi^E$, $\gamma^\psi$, $\sigma$, $r_{\mathrm{max}}$  
+**Output:** $[\underline{h}, \overline{h}]$
+
+$$\gamma_{\mathrm{rel}} \gets \mathrm{normalize\_radian\_pi}(\psi^E + \gamma^\psi)$$
+
+For $\psi \in [\underline{\psi}^O , \overline{\psi}^O]$:
+
+$$\Delta \gets \mathrm{normalize\_radian\_pi}(\psi - \gamma_{\mathrm{rel}})$$
+
+$$sgn \gets \begin{cases} -\sigma & \text{if } \Delta < 0 \\ +\sigma & \text{otherwise} \end{cases}$$
+
+If $|\Delta| > \pi/2$:
+
+$$clip \gets \mathrm{True}, \quad \Delta \gets \pi - |\Delta|$$
+
+$$v \gets sgn \cdot |\Delta|$$
+
+Store $(sgn, v, clip)$ as $\underline{h}_{\mathrm{temp}}$ if $\psi = \underline{\psi}^O$, else $\overline{h}_{\mathrm{temp}}$.
+
+---
+
+If $(\underline{h}_{\mathrm{temp}}.clip \oplus \overline{h}_{\mathrm{temp}}.clip) \land (\underline{h}_{\mathrm{temp}}.sgn = \overline{h}_{\mathrm{temp}}.sgn)$:
+
+- If $\underline{h}_{\mathrm{temp}}.sgn = 1$:
+
+$$\underline{h} \gets \min(\underline{h}_{\mathrm{temp}}.v,\, \overline{h}_{\mathrm{temp}}.v), \quad \overline{h} \gets \pi/2$$
+
+- Else:
+
+$$\underline{h} \gets -\pi/2, \quad \overline{h} \gets \max(\underline{h}_{\mathrm{temp}}.v,\, \overline{h}_{\mathrm{temp}}.v)$$
+
+Else:
+
+$$\underline{h} \gets \min(\underline{h}_{\mathrm{temp}}.v,\, \overline{h}_{\mathrm{temp}}.v), \quad \overline{h} \gets \max(\underline{h}_{\mathrm{temp}}.v,\, \overline{h}_{\mathrm{temp}}.v)$$
+
+**Return** $[\underline{h}, \overline{h}] / r_{\mathrm{max}}$
+
+# Installation
+
+
 # References
 
 [1] E. C. Gezer, M. K. I. Moreau, A. S. Høgden, D. T. Nguyen, R. Skjetne, and A. Sørensen, “Digital-physical testbed for ship autonomy studies in the Marine Cybernetics Laboratory basin,” arXiv:2505.06787, 2025.
