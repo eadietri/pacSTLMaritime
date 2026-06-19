@@ -93,13 +93,13 @@ $$[\mathtt{orienation\textunderscore halfplane}]([\underline{\psi}^O, \overline{
 
 **Output:** $[\underline{h}, \overline{h}]$
 
-**1:** $\gamma_{\mathrm{rel}} \gets \mathrm{normalize\\_radian\\_pi}(\psi^E + \gamma^\psi)$
+**1:** $\gamma_{\mathrm{rel}} \gets \mathrm{normalize\_radian\_pi}(\psi^E + \gamma^\psi)$
 
-**2:** For $\psi \in [\underline{\psi}^O , \overline{\psi}^O]:$
+**2:** For $\psi \in [\underline{\psi}^O, \overline{\psi}^O]$:
 
-**3:** $\qquad \Delta \gets \mathrm{normalize\\_radian\\_pi}(\psi - \gamma_{\mathrm{rel}})$
+**3:** $\qquad \Delta \gets \mathrm{normalize\_radian\_pi}(\psi - \gamma_{\mathrm{rel}})$
 
-**4:** $\qquad \mathrm{sgn} \gets \left\\{ \begin{array}{ll} -\sigma & \text{if } \Delta < 0 \\\\ +\sigma & \text{otherwise} \end{array} \right.$
+**4:** $\qquad \mathrm{sgn} \gets \begin{cases} -\sigma & \text{if } \Delta < 0 \\ +\sigma & \text{otherwise} \end{cases}$
 
 If $|\Delta| > \pi/2$:
 
