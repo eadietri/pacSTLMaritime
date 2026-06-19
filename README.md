@@ -101,7 +101,7 @@ $$3: \Delta \gets \mathrm{normalize\\_radian\\_pi}(\psi - \gamma_{\mathrm{rel}})
 
 $$4: \mathrm{sgn} \gets \begin{cases} -\sigma & \text{if } \Delta < 0 \\ +\sigma & \text{otherwise} \end{cases}$$
 
-If $|\Delta| > \pi/2$:
+$$5:\text{If} |\Delta| > \pi/2:$$
 
 $$clip \gets \mathrm{True}, \quad \Delta \gets \pi - |\Delta|$$
 
