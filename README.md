@@ -93,15 +93,19 @@ $$[\mathtt{orienation\textunderscore halfplane}]([\underline{\psi}^O, \overline{
 
 **Output:** $[\underline{h}, \overline{h}]$
 
-$$1: \gamma_{\mathrm{rel}} \gets \mathrm{normalize\\_radian\\_pi}(\psi^E + \gamma^\psi)$$
+<div align="left">
 
-$$2: \text{For} $\psi \in [\underline{\psi}^O , \overline{\psi}^O]:$$
+$$1: \quad \gamma_{\mathrm{rel}} \gets \mathrm{normalize\_radian\_pi}(\psi^E + \gamma^\psi)$$
 
-$$3: \Delta \gets \mathrm{normalize\\_radian\\_pi}(\psi - \gamma_{\mathrm{rel}})$$
+$$2: \quad \text{For } \psi \in [\underline{\psi}^O , \overline{\psi}^O]:$$
 
-$$4: \mathrm{sgn} \gets \begin{cases} -\sigma & \text{if } \Delta < 0 \\ +\sigma & \text{otherwise} \end{cases}$$
+$$3: \quad \Delta \gets \mathrm{normalize\_radian\_pi}(\psi - \gamma_{\mathrm{rel}})$$
 
-$$5:\text{If} |\Delta| > \pi/2:$$
+$$4: \quad \mathrm{sgn} \gets \begin{cases} -\sigma & \text{if } \Delta < 0 \\ +\sigma & \text{otherwise} \end{cases}$$
+
+$$5: \quad \text{If } |\Delta| > \pi/2:$$
+
+</div>
 
 $$clip \gets \mathrm{True}, \quad \Delta \gets \pi - |\Delta|$$
 
