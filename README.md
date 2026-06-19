@@ -102,14 +102,14 @@ $$
 &5: \quad \text{if } |\Delta| > \pi/2: \\
 &6: \qquad clip \gets \mathrm{True} \\
 &7: \qquad \Delta \gets \pi - |\Delta| \\
-&8: \quad \text{end if} \\
-&9: \quad v = sgn |\Delta| \\
-&10: \quad \text{if } \psi = \underline{\psi}^O: \\
+&8: \quad v = sgn |\Delta| \\
+&9: \quad \text{if } \psi = \underline{\psi}^O: \\
+&10: \qquad \underline{h}_\mathrm{temp} \gets sgn, v, clip \\
+&11: \quad \text{else}\\
+&12: \qquad \overline{h}_\mathrm{temp} \gets sgn, v, clip \\
 \end{aligned}
 $$
 
-
-Store $(sgn, v, clip)$ as $\underline{h}_{\mathrm{temp}}$ if $\psi = \underline{\psi}^O$, else $\overline{h}_{\mathrm{temp}}$.
 
 ---
 
