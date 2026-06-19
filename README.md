@@ -109,28 +109,16 @@ $$
 &12: \qquad \overline{h}_\mathrm{temp} \gets sgn, v, clip \\
 &13: \text{if } \underline{h}_\mathrm{temp}.clip \oplus \overline{h}_\mathrm{temp}.clip) \land (\underline{h}_\mathrm{temp}.sgn = \overline{h}_\mathrm{temp}.sgn):\\
 &14: \quad \text{if } \underline{h}_\mathrm{temp}.sgn = 1:\\
-&15: \qquad \underline{h} \gets \min(\underline{h}_\mathrm{temp}.v, \overline{h}_\mathrm{temp}.v), \overline{h}  \gets \pi/2
+&15: \qquad \underline{h} \gets \min(\underline{h}_\mathrm{temp}.v, \overline{h}_\mathrm{temp}.v), \overline{h}  \gets \pi/2 \\
+&16: \quad \text{else} \\
+&17: \qquad \underline{h} \gets -\pi/2, \overline{h}  \gets \max(\underline{h}_\mathrm{temp}.v, \overline{h}_\mathrm{temp}.v) \\
+&18: \text{else}\\
+&19: \quad \underline{h} \gets \min(\underline{h}_\mathrm{temp}.v, \overline{h}_\mathrm{temp}.v)\\
+&20: \quad \overline{h}  \gets \max(\underline{h}_\mathrm{temp}.v, \overline{h}_\mathrm{temp}.v) \\
+&21: \text{return } [\underline{h}, \overline{h}] / r_\mathrm{max}
 \end{aligned}
 $$
 
-
----
-
-If $(\underline{h}_{\mathrm{temp}}.clip \oplus \overline{h}_{\mathrm{temp}}.clip) \land (\underline{h}_{\mathrm{temp}}.sgn = \overline{h}_{\mathrm{temp}}.sgn)$:
-
-- If $\underline{h}_{\mathrm{temp}}.sgn = 1$:
-
-$$\underline{h} \gets \min(\underline{h}_{\mathrm{temp}}.v,\, \overline{h}_{\mathrm{temp}}.v), \quad \overline{h} \gets \pi/2$$
-
-- Else:
-
-$$\underline{h} \gets -\pi/2, \quad \overline{h} \gets \max(\underline{h}_{\mathrm{temp}}.v,\, \overline{h}_{\mathrm{temp}}.v)$$
-
-Else:
-
-$$\underline{h} \gets \min(\underline{h}_{\mathrm{temp}}.v,\, \overline{h}_{\mathrm{temp}}.v), \quad \overline{h} \gets \max(\underline{h}_{\mathrm{temp}}.v,\, \overline{h}_{\mathrm{temp}}.v)$$
-
-**Return** $[\underline{h}, \overline{h}] / r_{\mathrm{max}}$
 
 # Installation
 
