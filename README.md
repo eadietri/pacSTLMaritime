@@ -84,7 +84,7 @@ $$
 \mathbf{D} = \mathrm{diag}(6.0,\ 6.0,\ 6.0,\ 0.0482,\ 0.5032,\ 0.545)
 $$
 
-# Algorithm for Bounds on $h_\mathtt{orienation\_halfplane}$
+# Algorithm for Bounds on $h_\mathtt{orienation\textunderscorehalfplane}$
 
 **Input:** $[\underline{\psi}^O , \overline{\psi}^O]$, $\psi^E$, $\gamma^\psi$, $\sigma$, $r_{\mathrm{max}}$  
 **Output:** $[\underline{h}, \overline{h}]$
