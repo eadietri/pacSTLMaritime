@@ -98,7 +98,7 @@ $$
 &1: \gamma_{\mathrm{rel}} \gets \mathrm{normalize\\_radian\\_pi}(\psi^E + \gamma^\psi) \\
 &2: \text{For } \psi \in [\underline{\psi}^O , \overline{\psi}^O]: \\
 &3: \quad \Delta \gets \mathrm{normalize\\_radian\\_pi}(\psi - \gamma_{\mathrm{rel}}) \\
-&4: \quad \mathrm{sgn} \gets -1\sigma if \Delta < 0 else 1\sigma \\
+&4: \quad \mathrm{sgn} \gets -1\sigma \text{ if } \Delta < 0 \text{ else } 1\sigma \\
 &5: \text{If } |\Delta| > \pi/2:
 \end{aligned}
 $$
