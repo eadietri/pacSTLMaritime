@@ -88,7 +88,9 @@ $$
 
 **Signature:**
 $$[\mathtt{orienation\textunderscore halfplane}]([\underline{\psi}^O, \overline{\psi}^O], \psi^E, \gamma^\psi, \sigma, r_{\max})$$
-**Input:** $[\underline{\psi}^O , \overline{\psi}^O]$, $\psi^E$, $\gamma^\psi$, $\sigma$, $r_{\mathrm{max}}$  
+
+**Input:** $[\underline{\psi}^O , \overline{\psi}^O]$, $\psi^E$, $\gamma^\psi$, $r_{\mathrm{max}}$  
+
 **Output:** $[\underline{h}, \overline{h}]$
 
 $$\gamma_{\mathrm{rel}} \gets \mathrm{normalize\_radian\_pi}(\psi^E + \gamma^\psi)$$
