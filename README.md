@@ -97,9 +97,9 @@ $$[\mathtt{orienation\textunderscore halfplane}]([\underline{\psi}^O, \overline{
 
 **2:** For $\psi \in [\underline{\psi}^O , \overline{\psi}^O]:$
 
-**3:** $$\qquad \Delta \gets \mathrm{normalize\\_radian\\_pi}(\psi - \gamma_{\mathrm{rel}})$$
+**3:** $\qquad \Delta \gets \mathrm{normalize\\_radian\\_pi}(\psi - \gamma_{\mathrm{rel}})$
 
-**4:** $$\qquad \mathrm{sgn} \gets \left\{ \begin{array}{ll} -\sigma & \text{if } \Delta < 0 \\ +\sigma & \text{otherwise} \end{array} \right.$$
+**4:** $\qquad \mathrm{sgn} \gets \left\{ \begin{array}{ll} -\sigma & \text{if } \Delta < 0 \\ +\sigma & \text{otherwise} \end{array} \right.$
 
 If $|\Delta| > \pi/2$:
 
