@@ -99,7 +99,7 @@ $$[\mathtt{orienation\textunderscore halfplane}]([\underline{\psi}^O, \overline{
 
 **3:** $\qquad \Delta \gets \mathrm{normalize\\_radian\\_pi}(\psi - \gamma_{\mathrm{rel}})$
 
-**4:** $$sgn \gets \begin{cases} -\sigma & \text{if } \Delta < 0 \\ +\sigma & \text{otherwise} \end{cases}$$
+**4:** $\qquad \mathrm{sgn} \gets \left\{ \begin{array}{ll} -\sigma & \text{if } \Delta < 0 \\ +\sigma & \text{otherwise} \end{array} \right.$
 
 If $|\Delta| > \pi/2$:
 
