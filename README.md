@@ -86,6 +86,8 @@ $$
 
 # Algorithm for Bounds on $h_\mathtt{orienation\textunderscore halfplane}$
 
+**Signature:**
+$$[\texttt{orientation\_halfplane}]([\underline{\psi}^O, \overline{\psi}^O], \psi^E, \gamma^\psi, \sigma, r_{\max})$$
 **Input:** $[\underline{\psi}^O , \overline{\psi}^O]$, $\psi^E$, $\gamma^\psi$, $\sigma$, $r_{\mathrm{max}}$  
 **Output:** $[\underline{h}, \overline{h}]$
 
