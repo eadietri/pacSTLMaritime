@@ -96,16 +96,18 @@ $$[\mathtt{orienation\textunderscore halfplane}]([\underline{\psi}^O, \overline{
 $$
 \begin{aligned}
 &1: \gamma_{\mathrm{rel}} \gets \mathrm{normalize\\_radian\\_pi}(\psi^E + \gamma^\psi) \\
-&2: \text{For } \psi \in [\underline{\psi}^O , \overline{\psi}^O]: \\
+&2: \text{for } \psi \in [\underline{\psi}^O , \overline{\psi}^O]: \\
 &3: \quad \Delta \gets \mathrm{normalize\\_radian\\_pi}(\psi - \gamma_{\mathrm{rel}}) \\
 &4: \quad \mathrm{sgn} \gets -1\sigma \text{ if } \Delta < 0 \text{ else } 1\sigma \\
-&5: \text{If } |\Delta| > \pi/2:
+&5: \quad \text{if } |\Delta| > \pi/2: \\
+&6: \qquad clip \gets \mathrm{True} \\
+&7: \qquad \Delta \gets \pi - |\Delta| \\
+&8: \quad \text{end if} \\
+&9: \quad v = sgn |\Delta| \\
+&10: \quad \text{if } \psi = \underline{\psi}^O: \\
 \end{aligned}
 $$
 
-$$clip \gets \mathrm{True}, \quad \Delta \gets \pi - |\Delta|$$
-
-$$v \gets sgn \cdot |\Delta|$$
 
 Store $(sgn, v, clip)$ as $\underline{h}_{\mathrm{temp}}$ if $\psi = \underline{\psi}^O$, else $\overline{h}_{\mathrm{temp}}$.
 
