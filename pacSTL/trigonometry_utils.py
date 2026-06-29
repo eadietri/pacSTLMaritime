@@ -1,6 +1,6 @@
 import math
 import numpy as np
-from reachable_sets.ellipsoid_utils import convert_A_b_to_Q_c_r
+from reachable_sets.reachability_utils.ellipsoid_utils import convert_A_b_to_Q_c_r
 from scipy.optimize import minimize
 
 def rotation_matrix(angle, radian=False):

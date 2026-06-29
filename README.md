@@ -121,7 +121,18 @@ $$
 
 
 # Installation
+```bash
+git clone https://github.com/eadietri/pacSTL_maritime.git
+```
 
+```bash
+python -m venv venv
+source venv/bin/activate
+```
+
+```bash
+pip install -e .
+```
 
 # References
 

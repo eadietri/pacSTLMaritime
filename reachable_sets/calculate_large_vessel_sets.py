@@ -4,7 +4,7 @@ import pickle
 import matplotlib.pyplot as plt
 
 from reachable_sets.sample_generation.large_vessel_sim import make_large_vessel_samples
-from reachable_sets.ellipsoid_utils import calculate_reachable_sets, plot_ellipse, ellipsoid_to_2d
+from reachable_sets.reachability_utils.ellipsoid_utils import calculate_reachable_sets, plot_ellipse, ellipsoid_to_2d
 
 
 # Change WAVES to False in large_vessel_sim.py to calculate reachable sets without wave disturbances,

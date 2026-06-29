@@ -41,7 +41,7 @@ def remove_outliers_3sigma(data):
 def main():
     script_path = os.path.abspath(__file__)
     script_directory = os.path.dirname(script_path)
-    file = os.path.join(script_directory, 'filtered_drillship.csv')
+    file = os.path.join(script_directory, 'data_utils/no_waves/data/filtered_drillship.csv')
     df = pd.read_csv(file, usecols=['bu', 'bv', 'bw', 'bp', 'bq', 'br'])
 
     

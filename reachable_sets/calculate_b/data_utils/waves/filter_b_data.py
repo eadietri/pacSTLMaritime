@@ -29,7 +29,7 @@ columns_to_read = ['__time',
                    '/drillship/experiment/force/torque/y',
                    '/drillship/experiment/force/torque/z']
 
-input_files = os.path.join(script_directory, 'b_data.csv')
+input_files = os.path.join(script_directory, 'data/b_data.csv')
 
 df = pd.read_csv(input_files, usecols=columns_to_read)
 df= df.interpolate(method='linear', limit_direction='both')

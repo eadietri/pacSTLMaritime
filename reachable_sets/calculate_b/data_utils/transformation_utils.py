@@ -151,3 +151,27 @@ def get_trajectories_large_vessel(largevessel):
 
     return trajectories, init_nus
 
+
+def compute_vessel_corners(x, y, yaw, length=2.578, width=0.440):
+    # Half dimensions
+    dx = length / 2
+    dy = width / 2
+
+    # Rectangle corners in body frame (relative to center)
+    corners_body = np.array([
+        [ dx,  dy],  # front-left
+        [ dx, -dy],  # front-right
+        [-dx, -dy],  # rear-right
+        [-dx,  dy],  # rear-left
+    ])
+
+    # Rotation matrix for yaw (heading)
+    R_yaw = np.array([
+        [np.cos(yaw), -np.sin(yaw)],
+        [np.sin(yaw),  np.cos(yaw)]
+    ])
+
+    # Rotate and translate corners to world frame
+    corners_world = (R_yaw @ corners_body.T).T + np.array([x, y])
+
+    return corners_world

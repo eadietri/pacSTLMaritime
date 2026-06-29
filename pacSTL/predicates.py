@@ -365,7 +365,7 @@ def main():
     ellipsoids_Ab_dict = retrieve_reachable_sets()
     (ellipsoid_A, ellipsoid_b )= ellipsoids_Ab_dict[0]
 
-    from reachable_sets.ellipsoid_utils import plot
+    from reachable_sets.reachability_utils.ellipsoid_utils import plot
 
     plot(None, ellipsoid_A, ellipsoid_b, None, (A, b))
 
