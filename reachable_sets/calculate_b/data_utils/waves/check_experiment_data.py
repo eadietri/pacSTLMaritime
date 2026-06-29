@@ -171,3 +171,9 @@ ax.set_ylabel('bv (sway)')
 ax.set_aspect('equal')
 plt.tight_layout()
 plt.show()
+
+scatter_df = pd.DataFrame({
+    'bu': useable_bu,
+    'bv': useable_bv,
+})
+scatter_df.to_csv(os.path.join(script_directory, 'scatter_waves.csv'), index=False)
