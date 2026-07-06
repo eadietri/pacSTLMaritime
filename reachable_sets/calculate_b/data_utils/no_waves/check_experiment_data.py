@@ -2,7 +2,7 @@ import pandas as pd
 import os
 import numpy as np
 from reachable_sets.calculate_b.data_utils.transformation_utils import quaternion_to_euler, body_to_world, compute_nu_dot, transform_positions, compute_vessel_corners
-from reachable_sets.calculate_b.large_vessel_b_waves import get_b
+from reachable_sets.calculate_b.large_vessel_b_nowaves import get_b
 from reachable_sets.calculate_large_vessel_sets import retrieve_reachable_sets
 import glob
 import matplotlib.pyplot as plt

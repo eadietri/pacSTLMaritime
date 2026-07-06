@@ -2,6 +2,26 @@
 
 This repository accompanies the paper .....
 
+# Evaluation Parameters
+
+### Reachable Set Parameters
+| Parameter | Value|
+|-----------|------|
+| $\underline{\eta}(t_0)$ | $[\underline{\mathcal{U}_i},\ -0.1,\ -0.092,\ -0.092,\ -0.079,\ -0.1]$ |
+| $\overline{\eta}(t_0)$  | $[\overline{\mathcal{U}_i},\ 0.1,\ 0.0111,\ 0,\ 0,\ 0.1]$ |
+| $\nu(t_0)$    | $[0,\ 0,\ 0,\ 0,\ 0]$ |
+| $\underline{\tau}$| $[0.7,\ -0.1,\ 0,\ 0,\ 0,\ -0.1]$ |
+| $\overline{\tau}$| $[1.2,\ 0.1,\ 0,\ 0,\ 0,\ 0.1]$ |
+| $\mathcal{U}_1(t_0)$  | $[-0.1,\ 0.1]\ \text{m/s}$ |
+| $\mathcal{U}_2(t_0)$ | $[0.1,\ 0.3]\ \text{m/s}$ |
+| $\mathcal{U}_3(t_0)$ | $[0.3,\ 0.5]\ \text{m/s}$ |
+| $\mathcal{U}_4(t_0)$ | $[0.5,\ 0.7]\ \text{m/s}$ |
+| $\underline{b}_{no\_waves}$ | $[-1.102,\ 0.00764,\ 0,\ 0,\ 0,\ -0.0941]$ |
+| $\overline{b}_{no\_waves}$ | $[0.438,\ 0.230,\ 0,\ 0,\ 0,\ 0.0263]$ |
+| $\underline{b}_{waves}$ | $[-0.697,\ -0.258,\ 0,\ 0,\ 0,\ -0.205]$ |
+| $\overline{b}_{waves}$ | $[0.720,\ 0.234,\ 0,\ 0,\ 0,\ 0.136]$ |
+
+# Reachable Tube and Set Evaluation
 
 # Specifics of Vessel Dynamics
 Let $\mathbf{v} = [u,v,w]^\top$, $\omega = [p,q,r]^\top$, and $S(\cdot)$ denote the skew-symmetric operator. For solids with uniform density, let the mass be calculated as $m = \rho L B T$ where $L$ is the length of the vessel, $B$ is the beam/width, and $T$ is the height/depth.

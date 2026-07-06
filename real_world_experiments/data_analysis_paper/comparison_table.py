@@ -108,6 +108,7 @@ def get_colls_te(f, df, experiment_state):
 
     elif 4 in experiment_state:
         print(f, "-- successful experiment !")
+
         if '/log/encounters/data[0]' in df.columns:
             encounter_type = df['/log/encounters/data[0]'].to_numpy()
             encounter_type = encounter_type[~np.isnan(encounter_type)]
@@ -137,13 +138,16 @@ def get_colls_te(f, df, experiment_state):
                 break
     if 3 not in experiment_state:
         print(f, "-- no maneuvering")
-        no_trigger = 1
+        no_trigger += 1
+        if enc == 0:
+            enc = get_encounter_type(f)
     return time_to_maneuver, enc, collisions, no_trigger
-    
+
+file_num = 0
 for condition, techniques in file_groups.items():
     for technique, input_files in techniques.items():
         for f in input_files:
-            print(f)
+            file_num += 1
             all_columns = pd.read_csv(f, nrows=0).columns.tolist()
             cols_to_use = [c for c in columns_to_read if c in all_columns]
             df = pd.read_csv(f, usecols=cols_to_use)
@@ -194,6 +198,7 @@ for condition, techniques in file_groups.items():
                 if enc == 1:
                     (tcpa_te_headon_waves if suffix == 'waves' else tcpa_te_headon_no_waves).append(te)
                     if suffix == 'waves':
+                        print(colls, no_trigger, "-- TCPA headon waves")
                         tcpa_collisions_headon_waves += colls
                         tcpa_trigger_headon_waves += no_trigger
                     else:
@@ -208,6 +213,7 @@ for condition, techniques in file_groups.items():
                         tcpa_collisions_crossing_no_waves += colls
                         tcpa_trigger_crossing_no_waves += no_trigger
 
+print(f"Processed {file_num} files.")
 for label, no_w, w in [
     ("pacSTL te headon",      pacstl_te_headon_no_waves,    pacstl_te_headon_waves),
     ("pacSTL te crossing",    pacstl_te_crossing_no_waves,  pacstl_te_crossing_waves),
@@ -221,7 +227,9 @@ for label, no_w, w in [
     no_w_filtered = [x for x in no_w if x != 0]
     w_filtered = [x for x in w if x != 0]
     print(f"{label} -- no waves: {np.mean(no_w_filtered):.5f}, waves: {np.mean(w_filtered):.5f}")
-    print(f"{label} -- no waves: {no_w_filtered}, waves: {w_filtered}")
+    # print(f"{label} -- no waves: {no_w_filtered}, waves: {w_filtered}")
+    print(f"{label} -- number in no waves: {len(no_w_filtered)}, number in waves: {len(w_filtered)}")
+    print(f"{label} -- number total: {len(no_w)}, number total in waves: {len(w)}")
 
 for label, no_w, w in [
     ("pacSTL collisions headon",   pacstl_collisions_headon_no_waves,   pacstl_collisions_headon_waves),
@@ -242,3 +250,4 @@ for label, no_w, w in [
     ("TCPA no trigger crossing",   tcpa_trigger_crossing_no_waves,   tcpa_trigger_crossing_waves),
 ]:
     print(f"{label} -- no waves: {no_w}, waves: {w}")
+

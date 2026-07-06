@@ -1,11 +1,14 @@
 import pandas as pd
 import os
 import numpy as np
-from reachable_sets.calculate_b.data_utils.transformation_utils import quaternion_to_euler, body_to_world, compute_nu_dot
-from reachable_sets.calculate_b.large_vessel_b_waves import get_b, remove_outliers_3sigma
+from reachable_sets.calculate_b.data_utils.transformation_utils import quaternion_to_euler, body_to_world, compute_nu_dot, transform_positions, compute_vessel_corners
+from reachable_sets.calculate_b.large_vessel_b_waves import get_b
+from reachable_sets.calculate_large_vessel_sets import retrieve_reachable_sets
 import glob
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
+from reachable_sets.reachability_utils.ellipsoid_utils import ellipsoid_to_2d, plot_ellipse
+
 
 
 script_path = os.path.abspath(__file__)
@@ -146,6 +149,7 @@ print("u: ", np.min(useable_bu), np.max(useable_bu), np.mean(useable_bu), np.std
 print("v: ", np.min(useable_bv), np.max(useable_bv), np.mean(useable_bv), np.std(useable_bv))
 print("r: ", np.min(useable_br), np.max(useable_br), np.mean(useable_br), np.std(useable_br))
 
+
 fig, ax = plt.subplots(figsize=(6, 6))
 
 print(len(useable_bu), len(useable_bv))
@@ -154,6 +158,21 @@ ax.scatter(useable_bu, useable_bv, s=2, alpha=0.3)
 # Shaded bounding box
 bu_min, bu_max = -0.6972786409577466, 0.7195866094285801 
 bv_min, bv_max = -0.2580929649597558, 0.2369101976929382 
+br_min, br_max = -0.2050911453677654, 0.1360494203619034
+
+
+# Count experiments outside the bounding box
+outside_bu = (useable_bu < bu_min) | (useable_bu > bu_max)
+outside_bv = (useable_bv < bv_min) | (useable_bv > bv_max)
+outside_br = (useable_br < br_min) | (useable_br > br_max)
+
+outside_any = outside_bu | outside_bv | outside_br
+
+print(f"Total experiments: {len(useable_bu)}")
+print(f"Outside bu range: {np.sum(outside_bu)}")
+print(f"Outside bv range: {np.sum(outside_bv)}")
+print(f"Outside br range: {np.sum(outside_br)}")
+print(f"Outside bounding box (any axis): {np.sum(outside_any)}")
 
 rect = patches.Rectangle(
     (bu_min, bv_min),               # bottom-left corner
@@ -177,3 +196,4 @@ scatter_df = pd.DataFrame({
     'bv': useable_bv,
 })
 scatter_df.to_csv(os.path.join(script_directory, 'scatter_waves.csv'), index=False)
+

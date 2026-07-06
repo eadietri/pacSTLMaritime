@@ -8,6 +8,7 @@ from reachable_sets.reachability_utils.ellipsoid_utils import ellipsoid_volume
 import matplotlib.pyplot as plt
 
 
+# U1
 
 # Vessel No Waves (U1):
 # volume ellipsoid t=1: 0.0043889125837234194
@@ -21,6 +22,7 @@ import matplotlib.pyplot as plt
 # epsilon for vessel ellipsoid t=3: 0.024960401754477664
 # epsilon for vessel ellipsoid t=4: 0.02625908485070735
 # epsilon for vessel ellipsoid t=5: 0.03903194347803197
+
 # Vessel Waves (U1):
 # volume ellipsoid t=1: 0.004420464236466265
 # volume ellipsoid t=2: 0.006371081665114907
@@ -34,6 +36,8 @@ import matplotlib.pyplot as plt
 # epsilon for vessel ellipsoid t=4: 0.023622268544287398
 # epsilon for vessel ellipsoid t=5: 0.017635992403163922
     
+# U2
+
 
 def get_reachable_sets(file):
     with open(file, 'rb') as f:
