@@ -38,6 +38,7 @@ This repository accompanies the paper .....
 | $[\underline{p}_y, \underline{\psi}, \underline{v}_x, \underline{v}_y]$  | $[-0.3, \pi-0.1, -0.15, -0.05]^\dagger$ |
 | $[\overline{p}_y, \overline{\psi}, \overline{v}_x, \overline{v}_y]$ | $[0.3, \pi+0.1, -0.05, 0.05]^\dagger$ |
 
+$^\dagger$Units: $[\text{m}, \text{m}, \text{rad}, \text{m/s}, \text{m/s}, \text{rad/s} ]$
 
 # Reachable Tube and Set Evaluation
 
