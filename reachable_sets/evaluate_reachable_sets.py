@@ -102,6 +102,38 @@ import matplotlib.pyplot as plt
 # epsilon for vessel ellipsoid t=4:  0.02625908485070735
 # epsilon for vessel ellipsoid t=5:  0.02625908485070735
 
+###########################################################
+###########################################################
+
+# U4
+# Vessel No Waves (U4):
+# volume for vessel ellipsoid t=1:  0.0005279971392776864
+# volume for vessel ellipsoid t=2:  0.0012872933594001103
+# volume for vessel ellipsoid t=3:  0.002008971770365748
+# volume for vessel ellipsoid t=4:  0.0025207133614949
+# volume for vessel ellipsoid t=5:  0.0027855132775387115
+###########################################################
+# epsilon for vessel reachable tube:  0.03685136515687104
+# epsilon for vessel ellipsoid t=1:  0.02625908485070735
+# epsilon for vessel ellipsoid t=2:  0.023622268544287398
+# epsilon for vessel ellipsoid t=3:  0.03116254510762437
+# epsilon for vessel ellipsoid t=4:  0.032332468945217165
+# epsilon for vessel ellipsoid t=5:  0.03574303119193998
+
+# Vessel Waves (U4):
+# volume for vessel ellipsoid t=1:  0.00044201187180588017
+# volume for vessel ellipsoid t=2:  0.0011099887146360234
+# volume for vessel ellipsoid t=3:  0.0018443507476925507
+# volume for vessel ellipsoid t=4:  0.0024935119807917862
+# volume for vessel ellipsoid t=5:  0.00298094501586974
+###########################################################
+# epsilon for vessel reachable tube:  0.044308993920390914
+# epsilon for vessel ellipsoid t=1:  0.03685136515687104
+# epsilon for vessel ellipsoid t=2:  0.040105924504077795
+# epsilon for vessel ellipsoid t=3:  0.040105924504077795
+# epsilon for vessel ellipsoid t=4:  0.04222462617908631
+# epsilon for vessel ellipsoid t=5:  0.024960401754477664
+    
 def get_reachable_sets(file):
     with open(file, 'rb') as f:
         data = pickle.load(f)
@@ -160,7 +192,7 @@ if __name__ == '__main__':
 
     ### Evaluate Vessel reachable tube + sets:
 
-    file = os.path.join(script_directory, 'large_vessel_reachable_sets/waves/reachable_sets_waves_u3.pkl')
+    file = os.path.join(script_directory, 'large_vessel_reachable_sets/waves/reachable_sets_waves_u4.pkl')
 
     vessel_sets = get_reachable_sets(file)
 
