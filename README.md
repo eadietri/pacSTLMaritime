@@ -21,6 +21,24 @@ This repository accompanies the paper .....
 | $\underline{b}_{waves}$ | $[-0.697,\ -0.258,\ 0,\ 0,\ 0,\ -0.205]$ |
 | $\overline{b}_{waves}$ | $[0.720,\ 0.234,\ 0,\ 0,\ 0,\ 0.136]$ |
 
+### Experimental Parameters
+| Parameter | Value|
+|-----------|------|
+| $t_\mathrm{turn}$ | $30 \text{s}$ |
+| $t_\mathrm{parallel}$ | $15 \text{s}$ |
+| $v_\mathrm{des}$ | $0.3 \text{m s}^-1$ |
+| $\psi_\mathrm{turn}$ | $0.8 \text{rad}$ |
+| $\tau_\mathrm{real}$ | $[0.5, \, 0., \, 0., \, 0., \, 0., \, 0.]$ |
+| $\delta_0^E$ | $[5., \, -1., \, \pi, 0., \, 0., \, 0.]^\dagger$ |
+| $\mathbf{p}_\mathrm{goal}^E$ | $[-4., \, 1.5] \text{m}$ |
+| head-on $\delta_0^O$ | $[-2.5, \, 1.5, \, -0.15, \, 0., \, 0., 0.]^\dagger$ |
+| crossing $\delta_0^O$ | $[-2.5, \, -1., \, 0.2, \, 0., \, 0., \, 0.]^\dagger$ |
+| $\underline{p}_{x,[0.5s, 2.5s]}$ | $[4.7, \, 4.65, \, 4.6, \, 4.55, \, 4.5]\text{m}$ |
+| $\overline{p}_{x,[0.5s, 2.5s]}$ | $[5.3, \, 5.25, \, 5.2, \, 5.15, \, 5.1]\text{m}$ |
+| $[\underline{p}_y, \underline{\psi}, \underline{v}_x, \underline{v}_y]$  | $[-0.3, \, \pi-0.1, \, -0.15, \, -0.05]^\dagger$ |
+| $[\overline{p}_y, \overline{\psi}, \overline{v}_x, \overline{v}_y]$ | $[0.3, \, \pi+0.1, \, -0.05, \, 0.05]^\dagger$ |
+
+
 # Reachable Tube and Set Evaluation
 
 # Specifics of Vessel Dynamics
