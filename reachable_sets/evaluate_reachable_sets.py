@@ -16,6 +16,7 @@ import matplotlib.pyplot as plt
 # volume ellipsoid t=3: 0.006766599241551865
 # volume ellipsoid t=4: 0.0066707007674164445
 # volume ellipsoid t=5: 0.005606903301194692
+###########################################################
 # epsilon for vessel reachable tube: 0.044308993920390914   
 # epsilon for vessel ellipsoid t=1: 0.02625908485070735
 # epsilon for vessel ellipsoid t=2: 0.028761184701696925
@@ -29,6 +30,7 @@ import matplotlib.pyplot as plt
 # volume ellipsoid t=3: 0.007128507698129305
 # volume ellipsoid t=4: 0.006835504436609507
 # volume ellipsoid t=5: 0.006706157818281472
+###########################################################
 # epsilon for vessel reachable tube: 0.044308993920390914
 # epsilon for vessel ellipsoid t=1: 0.022236342539709672
 # epsilon for vessel ellipsoid t=2: 0.03348499011402828
@@ -36,8 +38,69 @@ import matplotlib.pyplot as plt
 # epsilon for vessel ellipsoid t=4: 0.023622268544287398
 # epsilon for vessel ellipsoid t=5: 0.017635992403163922
     
-# U2
+###########################################################
+###########################################################
 
+# U2
+# Vessel No Waves (U2):
+# volume for vessel ellipsoid t=1:  0.0011169700962419989
+# volume for vessel ellipsoid t=2:  0.0017935497543779086
+# volume for vessel ellipsoid t=3:  0.0023268561754799105
+# volume for vessel ellipsoid t=4:  0.0028268050077546315
+# volume for vessel ellipsoid t=5:  0.003184411610302694
+###########################################################
+# epsilon for vessel reachable tube:  0.045339298531341304
+# epsilon for vessel ellipsoid t=1:  0.023622268544287398
+# epsilon for vessel ellipsoid t=2:  0.02997293215548935
+# epsilon for vessel ellipsoid t=3:  0.03794736356026914
+# epsilon for vessel ellipsoid t=4:  0.03116254510762437
+# epsilon for vessel ellipsoid t=5:  0.028681620561103117
+
+# Vessel Waves (U2):
+# volume for vessel ellipsoid t=1:  0.0011455893800857888
+# volume for vessel ellipsoid t=2:  0.002008181973231182
+# volume for vessel ellipsoid t=3:  0.002629843715127498
+# volume for vessel ellipsoid t=4:  0.0031441768402075696
+# volume for vessel ellipsoid t=5:  0.003503034482292593
+###########################################################
+# epsilon for vessel reachable tube:  0.032332468945217165
+# epsilon for vessel ellipsoid t=1:  0.028761184701696925
+# epsilon for vessel ellipsoid t=2:  0.022236342539709672
+# epsilon for vessel ellipsoid t=3:  0.028761184701696925
+# epsilon for vessel ellipsoid t=4:  0.022236342539709672
+# epsilon for vessel ellipsoid t=5:  0.02625908485070735
+
+###########################################################
+###########################################################
+
+# U3 
+# Vessel No Waves (U3):
+# volume for vessel ellipsoid t=1:  0.0006374367543232458
+# volume for vessel ellipsoid t=2:  0.0013892386017867002
+# volume for vessel ellipsoid t=3:  0.0020865055574261567
+# volume for vessel ellipsoid t=4:  0.0026098270817903387
+# volume for vessel ellipsoid t=5:  0.0029660232922432976
+###########################################################
+# epsilon for vessel reachable tube:  0.02625908485070735
+# epsilon for vessel ellipsoid t=1:  0.01926732853451
+# epsilon for vessel ellipsoid t=2:  0.028681620561103117
+# epsilon for vessel ellipsoid t=3:  0.028761184701696925
+# epsilon for vessel ellipsoid t=4:  0.024960401754477664
+# epsilon for vessel ellipsoid t=5:  0.022236342539709672
+
+# Vessel Waves (U3):
+# volume for vessel ellipsoid t=1:  0.0005827329499743325
+# volume for vessel ellipsoid t=2:  0.0012681707866813183
+# volume for vessel ellipsoid t=3:  0.0020405087763778595
+# volume for vessel ellipsoid t=4:  0.0027168095662843538
+# volume for vessel ellipsoid t=5:  0.0032407803874029573
+###########################################################
+# epsilon for vessel reachable tube:  0.02997293215548935
+# epsilon for vessel ellipsoid t=1:  0.034621301651395646
+# epsilon for vessel ellipsoid t=2:  0.028681620561103117
+# epsilon for vessel ellipsoid t=3:  0.028761184701696925
+# epsilon for vessel ellipsoid t=4:  0.02625908485070735
+# epsilon for vessel ellipsoid t=5:  0.02625908485070735
 
 def get_reachable_sets(file):
     with open(file, 'rb') as f:
@@ -95,9 +158,9 @@ if __name__ == '__main__':
     script_path = os.path.abspath(__file__)
     script_directory = os.path.dirname(script_path)
 
-    ### Evaluate Vessel reachable tube + sets NO WAVES (U1):
+    ### Evaluate Vessel reachable tube + sets:
 
-    file = os.path.join(script_directory, 'large_vessel_reachable_sets/waves/reachable_sets_waves_u1.pkl')
+    file = os.path.join(script_directory, 'large_vessel_reachable_sets/waves/reachable_sets_waves_u3.pkl')
 
     vessel_sets = get_reachable_sets(file)
 

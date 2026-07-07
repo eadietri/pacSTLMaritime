@@ -63,7 +63,7 @@ class LargeVesselSimulator(BaseSimulator):
 
         if nu_int is None:
             # select the nu if you want to hardcode it locally
-            nu_int = 1
+            nu_int = 3
 
         if nu_int == 1:
             nu0 = np.array(
