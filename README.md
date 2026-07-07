@@ -26,7 +26,7 @@ This repository accompanies the paper .....
 |-----------|------|
 | $t_\mathrm{turn}$ | $30 \text{s}$ |
 | $t_\mathrm{parallel}$ | $15 \text{s}$ |
-| $v_\mathrm{des}$ | $0.3 \text{m s}^-1$ |
+| $v_\mathrm{des}$ | $0.3 \text{m s}^{-1}$ |
 | $\psi_\mathrm{turn}$ | $0.8 \text{rad}$ |
 | $\tau_\mathrm{real}$ | $[0.5, \, 0., \, 0., \, 0., \, 0., \, 0.]$ |
 | $\delta_0^E$ | $[5., \, -1., \, \pi, 0., \, 0., \, 0.]^\dagger$ |
