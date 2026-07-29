@@ -2,6 +2,7 @@
 .fuse_hidden*
 *.csv
 *.pyc
+*.mp4
 # KDE directory preferences
 .directory
 

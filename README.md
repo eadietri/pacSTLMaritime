@@ -1,6 +1,6 @@
 # pacSTL_maritime
 
-This repository accompanies the paper .....
+This repository accompanies the paper submitted to RA-L: "Staying on Spec: Real-Time Monitoring and Decision Making Under Environmental Uncertainty".
 
 # Evaluation Parameters
 
