@@ -62,7 +62,6 @@ class RobustnessControl():
 
         self. ellipsoids_Ab_dicts = []
         for i in range(4):
-            # TODO: @Hanna : I think this is hardcoded for your setup?
             self.ellipsoids_Ab_dicts.append(retrieve_reachable_sets(
                 "/home/hanna/Data/Research/NTNU/scenario_optimization/ellipsoids/reachable_sets_u" + str(
                     i + 1) + ".pkl"))
@@ -73,7 +72,6 @@ class RobustnessControl():
         self.use_conjunction = False # True changes STL and pacSTl spec to original version
         self.logging_dict = {}
 
-        # TODO: @Emir these states need to come from ROS - they are assumed to be in tank coordinate systems but I can also transform them here
         # config5 bad N+1, config5 bad N, config1 bad N+5, config1 bad N+1, config1 bad N, config1 good
         self.ros_states = {
                           "ego": {
@@ -93,7 +91,6 @@ class RobustnessControl():
                             },
                           'time_stamp': 0.0 #global clock?
                         }
-        # TODO @ Emir - maybe necessary to spin down function
         self.done = False
 
 
@@ -153,7 +150,6 @@ class RobustnessControl():
         atomic_interval_list = []
 
         # could be in parallel instead of a loop
-        # todo make states dict
         if detection_method == DetectionMethod.PAC_STL or detection_method == DetectionMethod.STL:
             for i in range(1, prediction_horizon + 1):
 
@@ -293,7 +289,6 @@ class RobustnessControl():
         maneuvering = False
         while not done:
             # transform ego states in tank world frame to other (ellipsoid) world frame
-            # todo: angle wrapping needs to be checked
             state_other = self.ros_states["other"]
             state_ego = self.ros_states["ego"]
             time_stamp = self.ros_states["time_stamp"]
@@ -330,8 +325,6 @@ class RobustnessControl():
             )
             # compute specification intervals for persistent encounter
 
-            # TODO: I added time steps to be propagated, which are at robustness_cross.t_low / .t_high --> can we log them as well?
-
             if method_used == DetectionMethod.PAC_STL:
                 robustness_crossing_high = robustness_cross.high
                 robustness_head_on_high = robustness_head.high
@@ -350,7 +343,6 @@ class RobustnessControl():
 
 
             # logging
-            # TODO: remove?
             self.logging_dict[time_stamp] = {"step": time_stamp, "ego": copy.deepcopy(state_ego), "other": copy.deepcopy(state_other), "robustness": [robustness_head, robustness_cross]}
             i += 1
 

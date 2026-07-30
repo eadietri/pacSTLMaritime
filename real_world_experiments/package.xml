@@ -4,7 +4,6 @@
   <name>pacstl_vessel_experiments</name>
   <version>0.0.0</version>
   <description>TODO: Package description</description>
-  <maintainer email="emircem.gezer@gmail.com">cem</maintainer>
   <license>GPL-3.0-only</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
