@@ -10,9 +10,9 @@ from pacSTL.trigonometry_utils import rotation_matrix, normalize_degree, degree_
 S_DOT_MAX = 0.4 #v_max
 S_DDOT_MAX = 0.15 #a_max
 D_DOT_MAX = 0.8 #yaw_dot_max
-S_DOT_MAX_DRILL = 0.4 #v_max #TODO decide if we want to keep the values the same for drillship vessel??
-S_DDOT_MAX_DRILL = 0.15 #a_max #TODO decide if we want to keep the values the same for drillship vessel??
-D_DOT_MAX_DRILL = 0.8 #yaw_dot_max #TODO decide if we want to keep the values the same for drillship vessel??
+S_DOT_MAX_DRILL = 0.4 #v_max 
+S_DDOT_MAX_DRILL = 0.15 #a_max 
+D_DOT_MAX_DRILL = 0.8 #yaw_dot_max 
 T_H = 20.0 #in s
 R_EGO = 1.0 #in m
 R_EGO_DRILL = 2.6 #in m

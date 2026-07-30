@@ -148,7 +148,6 @@ class RobustnessControl(Node):
         self.wp_angle = np.arctan2(self.data.waypoints[1][1] - self.data.waypoints[0][1],
                                    self.data.waypoints[1][0] - self.data.waypoints[0][0])
 
-        # TODO: @Emir these states need to come from ROS - they are assumed to be in tank coordinate systems but I can also transform them here
         self.ros_states = {
             "ego": {
                 "p_x": None,  # position x
@@ -443,8 +442,6 @@ class RobustnessControl(Node):
 
         atomic_interval_list = []
 
-        # could be in parallel instead of a loop
-        # todo make states dict
         if detection_method == DetectionMethod.pacstl or detection_method == DetectionMethod.stl:
             for i in range(1, prediction_horizon + 1):
 
@@ -634,7 +631,6 @@ class RobustnessControl(Node):
         self.log_once()
 
         if self.experiment_state == ExperimentState.FAILED:
-            # TODO: cancel experiment step timer
             return
 
         elif not (self.experiment_state == ExperimentState.RUNNING or self.experiment_state == ExperimentState.MANEUVERING):
@@ -720,8 +716,6 @@ class RobustnessControl(Node):
             atomic_interval_list, detection_method=self.detection_method,
         )
         # compute specification intervals for persistent encounter
-
-        # TODO: I added time steps to be propagated, which are at robustness_cross.t_low / .t_high --> can we log them as well?
 
         if self.detection_method == DetectionMethod.pacstl:
             self.data.robustness_crossing_low = robustness_cross.low

@@ -193,7 +193,6 @@ def ellipsoid_extreme_point(p_ego, b, A, which="closest", tol=1e-12, maxiter=200
 
 def tangent_points_to_ellipsoid(Q, c, x):
     """
-    TODO: Test this! - not used for now
     Find the two points on the ellipsoid (y - c)^T Q^{-1} (y - c) = 1
     such that the lines from x to y are tangent to the ellipsoid.
 
