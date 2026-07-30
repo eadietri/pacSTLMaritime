@@ -10,6 +10,10 @@ Usage:
 
 Each input CSV produces one output video (MP4 via ffmpeg, falls back to a
 GIF via Pillow if ffmpeg is not installed), named after the input file.
+
+The line is drawn blue while the signal is below zero and red while it is
+at or above zero, with a solid black horizontal line marking y = 0 so
+crossings are easy to spot.
 """
 
 import os
@@ -24,6 +28,7 @@ import matplotlib
 matplotlib.use("Agg")  # render to file, no display needed
 import matplotlib.pyplot as plt
 from matplotlib.animation import FFMpegWriter, PillowWriter, FuncAnimation
+from matplotlib.collections import LineCollection
 
 plt.rcParams["text.usetex"]=True
 plt.rcParams["font.family"]= "STIXGeneral"
@@ -41,6 +46,9 @@ COLUMNS_TO_READ = [
 
 TARGET_COLUMN = '/log/robustness/head_on/high/data'
 
+COLOR_BELOW_ZERO = "#1f77ff"  # blue, used when y < 0
+COLOR_ABOVE_ZERO = "#d62728"  # red, used when y >= 0
+
 
 def ffmpeg_available():
     """True if a usable ffmpeg binary is found, either on PATH or via the
@@ -55,6 +63,20 @@ def ffmpeg_available():
         return True
     except ImportError:
         return False
+
+
+def segment_colors(y):
+    """Color each line segment (between consecutive points) blue up until
+    the first time the signal reaches zero or above, then red for every
+    segment from that point on (it stays red even if the signal later dips
+    back below zero)."""
+    above = np.flatnonzero(y >= 0)
+    n_segments = len(y) - 1
+    colors = np.full(n_segments, COLOR_BELOW_ZERO, dtype=object)
+    if above.size > 0:
+        cross_idx = above[0]  # index of first point with y >= 0
+        colors[cross_idx:] = COLOR_ABOVE_ZERO
+    return colors
 
 
 def animate_csv(csv_path, output_dir, fps=30, tail=None, dpi=120, speed=1.0):
@@ -90,28 +112,52 @@ def animate_csv(csv_path, output_dir, fps=30, tail=None, dpi=120, speed=1.0):
     t_rel = np.linspace(0, duration, n_frames)
     y = np.interp(t_rel, t_rel_raw, y_raw)
 
+    # Precompute all segments + their colors once. Colors are blue until the
+    # first zero-crossing, then red for the rest of the trace.
+    points = np.column_stack([t_rel, y])
+    all_segments = np.stack([points[:-1], points[1:]], axis=1)  # (n-1, 2, 2)
+    all_colors = segment_colors(y)
+    above = np.flatnonzero(y >= 0)
+    cross_idx = above[0] if above.size > 0 else None
+
     fig, ax = plt.subplots(figsize=(9, 5))
-    line, = ax.plot([], [], lw=1.5, color="#d62728")
-    point, = ax.plot([], [], 'o', color="#d62728", markersize=5)
+
+    # Zero line, drawn once, solid black.
+    ax.axhline(0, color="black", linewidth=1.5, zorder=1)
+
+    line_collection = LineCollection([], linewidths=1.5, zorder=2)
+    ax.add_collection(line_collection)
+    point, = ax.plot([], [], 'o', markersize=5, zorder=3)
 
     ax.set_xlim(t_rel.min(), t_rel.max())
     pad = 0.05 * ((y.max() - y.min()) or 1)
-    ax.set_ylim(y.min() - pad, y.max() + pad)
+    ax.set_ylim(min(y.min(), 0) - pad, max(y.max(), 0) + pad)
     ax.set_xlabel("Time (s)")
     ax.set_ylabel("$\overline{h}$")
     ax.grid(True, alpha=0.3)
     fig.tight_layout()
 
     def init():
-        line.set_data([], [])
+        line_collection.set_segments([])
         point.set_data([], [])
-        return line, point
+        return line_collection, point
 
     def update(frame):
         lo = 0 if tail is None else max(0, frame - tail)
-        line.set_data(t_rel[lo:frame + 1], y[lo:frame + 1])
+        # segments run between consecutive points, so segment index i
+        # connects points i and i+1; include segments in [lo, frame).
+        seg_lo = lo
+        seg_hi = max(lo, frame)  # exclusive upper bound into all_segments
+        segs = all_segments[seg_lo:seg_hi]
+        cols = all_colors[seg_lo:seg_hi]
+        line_collection.set_segments(segs)
+        line_collection.set_color(cols)
+
+        cur_color = (COLOR_ABOVE_ZERO if cross_idx is not None and frame >= cross_idx
+                     else COLOR_BELOW_ZERO)
         point.set_data([t_rel[frame]], [y[frame]])
-        return line, point
+        point.set_color(cur_color)
+        return line_collection, point
 
     anim = FuncAnimation(
         fig, update, frames=n_frames, init_func=init,

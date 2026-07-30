@@ -2,6 +2,20 @@
 
 This repository accompanies the paper submitted to RA-L: "Staying on Spec: Real-Time Monitoring under Environmental Uncertainty with a Maritime Case Study".
 
+# Installation
+```bash
+git clone https://github.com/eadietri/pacSTL_maritime.git
+```
+
+```bash
+python -m venv venv
+source venv/bin/activate
+```
+
+```bash
+pip install -e .
+```
+
 # Evaluation Parameters
 
 ### Reachable Set Parameters
@@ -237,21 +251,6 @@ $$
 &21: \text{return } [\underline{h}, \overline{h}] / r_\mathrm{max}
 \end{aligned}
 $$
-
-
-# Installation
-```bash
-git clone https://github.com/eadietri/pacSTL_maritime.git
-```
-
-```bash
-python -m venv venv
-source venv/bin/activate
-```
-
-```bash
-pip install -e .
-```
 
 # References
 
