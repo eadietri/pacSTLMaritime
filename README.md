@@ -252,6 +252,13 @@ $$
 \end{aligned}
 $$
 
+# Additional Results
+
+![Crossing robustness over time for Waves and Still-Water conditions](images/crossing_robustness.png)
+
+*Smoothed mean of pacSTL robustness intervals over time (dark, inner band), with $\pm 1$ standard deviation (light, outer band) in still-water conditions [blue] and waves [yellow] for 12 crossing encounters.*
+
+
 # References
 
 [1] E. C. Gezer, M. K. I. Moreau, A. S. Høgden, D. T. Nguyen, R. Skjetne, and A. Sørensen, “Digital-physical testbed for ship autonomy studies in the Marine Cybernetics Laboratory basin,” arXiv:2505.06787, 2025.
