@@ -254,7 +254,7 @@ $$
 
 # Additional Results
 
-![Crossing robustness over time for Waves and Still-Water conditions](images/crossing_robustness.png)
+![Crossing robustness over time for Waves and Still-Water conditions](real_world_experiments/data_analysis_paper/crossing_robustness.png)
 
 *Smoothed mean of pacSTL robustness intervals over time (dark, inner band), with $\pm 1$ standard deviation (light, outer band) in still-water conditions [blue] and waves [yellow] for 12 crossing encounters.*
 
