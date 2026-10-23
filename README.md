@@ -219,9 +219,9 @@ $$
 
 # Additional Details on Atomic Robustness Predicates
 
-## Relaxation of the collision predicate $\mathtt{time\_horizon}$ from [2] 
+## Relaxation of the collision predicate $\mathtt{time\textunderscore horizon}$ from [2] 
 
-The collision predicate $\mathtt{time\_horizon}$ in [2] is nonconvex in the other vessel's state, due to its formulation as a difference of convex functions. To address this, we relax the predicate using a two-step solution. Specifically, we replace the distance term of [Eq. (17), 2] with its worst-case value over the position set (i.e., $\kappa_t^{\Box}$). For a fixed $\kappa_t^{\Box}$, the remaining optimization problem over relative speeds is convex for minimization, while the maximization over the reachable ellipsoid is nonconvex, but reduces to a monotone one-dimensional root-finding problem that we solve by bisection. Consequently, the resulting optimization problems can be solved efficiently. 
+The collision predicate $\mathtt{time\textunderscore horizon}$ in [2] is nonconvex in the other vessel's state, due to its formulation as a difference of convex functions. To address this, we relax the predicate using a two-step solution. Specifically, we replace the distance term of [Eq. (17), 2] with its worst-case value over the position set (i.e., $\kappa_t^{\Box}$). For a fixed $\kappa_t^{\Box}$, the remaining optimization problem over relative speeds is convex for minimization, while the maximization over the reachable ellipsoid is nonconvex, but reduces to a monotone one-dimensional root-finding problem that we solve by bisection. Consequently, the resulting optimization problems can be solved efficiently. 
 
 ## Algorithm for Bounds on $h_\mathtt{orienation\textunderscore halfplane}$
 **Signature:**
