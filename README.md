@@ -217,8 +217,13 @@ $$
 \mathbf{D} = \mathrm{diag}(6.0,\ 6.0,\ 6.0,\ 0.0482,\ 0.5032,\ 0.545)
 $$
 
-# Algorithm for Bounds on $h_\mathtt{orienation\textunderscore halfplane}$
+# Additional Details on Atomic Robustness Predicates
 
+## Relaxation of the collision predicate $\mathtt{time\_horizon}$ from [2] 
+
+The collision predicate $\mathtt{time\_horizon}$ in [2] is nonconvex in the other vessel's state, due to its formulation as a difference of convex functions. To address this, we relax the predicate using a two-step solution. Specifically, we replace the distance term of [Eq. (17), 2] with its worst-case value over the position set (i.e., $\kappa_t^{\Box}$). For a fixed $\kappa_t^{\Box}$, the remaining optimization problem over relative speeds is convex for minimization, while the maximization over the reachable ellipsoid is nonconvex, but reduces to a monotone one-dimensional root-finding problem that we solve by bisection. Consequently, the resulting optimization problems can be solved efficiently. 
+
+## Algorithm for Bounds on $h_\mathtt{orienation\textunderscore halfplane}$
 **Signature:**
 $$[\mathtt{orienation\textunderscore halfplane}]([\underline{\psi}^O, \overline{\psi}^O], \psi^E, \gamma^\psi, \sigma, r_{\max})$$
 
@@ -266,3 +271,4 @@ Smoothed mean of pacSTL robustness intervals over time (dark, inner band), with 
 # References
 
 [1] E. C. Gezer, M. K. I. Moreau, A. S. Høgden, D. T. Nguyen, R. Skjetne, and A. Sørensen, “Digital-physical testbed for ship autonomy studies in the Marine Cybernetics Laboratory basin,” arXiv:2505.06787, 2025.
+[2] M. M¨uller, F. Finkeldei, H. Krasowski, et al., “Falsification-Driven Reinforcement Learning for Maritime Motion Planning,” arXiv:2510.06970, 2025.
