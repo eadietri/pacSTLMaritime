@@ -1,6 +1,6 @@
 # pacSTL_maritime
 
-This repository accompanies the paper submitted to RA-L: "Staying on Spec: Real-Time Monitoring under Environmental Uncertainty with a Maritime Case Study".
+This repository accompanies the paper submitted to RA-L: "Staying on Spec: Real-Time Monitoring under Uncertainty with a Maritime Case Study".
 
 # Installation
 ```bash
