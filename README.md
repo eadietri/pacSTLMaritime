@@ -271,4 +271,5 @@ Smoothed mean of pacSTL robustness intervals over time (dark, inner band), with 
 # References
 
 [1] E. C. Gezer, M. K. I. Moreau, A. S. Høgden, D. T. Nguyen, R. Skjetne, and A. Sørensen, “Digital-physical testbed for ship autonomy studies in the Marine Cybernetics Laboratory basin,” arXiv:2505.06787, 2025.
+
 [2] M. M¨uller, F. Finkeldei, H. Krasowski, et al., “Falsification-Driven Reinforcement Learning for Maritime Motion Planning,” arXiv:2510.06970, 2025.
