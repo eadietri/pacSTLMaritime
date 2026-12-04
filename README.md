@@ -270,8 +270,8 @@ Smoothed mean of pacSTL robustness intervals over time (dark, inner band), with 
 <div align="center">
 
 <img src="real_world_experiments/data_analysis_paper/reachablesetablation.png" width="850" alt="">
-
-...
+ 
+We investigate a real-world data-efficient approach for data-driven reachability that ensures validity of PAC guarantees upon deployment. In the maritime setting, uncertainty in the other traffic participant arises largely from imperfect predictions of its course and velocity. Specifically, the reachable sets span a range of possible control inputs $\tau$; this uncertainty dominates the resulting sets. The effect of the disturbance $b$ is small in comparison. To further investigate the influence of $b$, we conducted an ablation study. When $\tau$ is held constant, the top row of the above figure shows the substantial increase in volume of the reachable sets that occurs when incorporating $b$. The combined volume of the sets increases from $3.62\times 10^{-18}$ without $b$ to $6.74\times 10^{-6}$ with $b$. In contrast, when uncertainty in $\tau$ is included, the combined volume is approximately $0.03$ in both cases, indicating that the effect of $b$ is largely masked by the uncertainty in the control inputs. 
 
 </div>
 
