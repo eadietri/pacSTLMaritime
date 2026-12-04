@@ -267,6 +267,13 @@ Smoothed mean of pacSTL robustness intervals over time (dark, inner band), with 
 
 </div>
 
+<div align="center">
+
+<img src="real_world_experiments/data_analysis_paper/reachablesetablation.png" width="450" alt="">
+
+...
+
+</div>
 
 # References
 
